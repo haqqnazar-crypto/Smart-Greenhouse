@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Greenhouse | №12 Мектеп STEM Жобасы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2D5016;
+            --secondary: #7CB342;
+            --accent: #00ACC1;
+            --dark: #1B5E20;
+            --light: #F1F8E9;
+            --gradient: linear-gradient(135deg, #2D5016 0%, #7CB342 100%);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.9) 0%, rgba(124, 179, 66, 0.8) 100%), 
+                        url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1920') center/cover;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Problem/Solution Cards */
+        .problem-solution {
+            background: var(--light);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* STEM Section */
+        .stem-section {
+            background: white;
+        }
+
+        .stem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stem-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .stem-card:hover {
+            border-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .stem-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stem-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stem-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Budget Table */
+        .budget-section {
+            background: white;
+        }
+
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .budget-table th,
+        .budget-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .budget-table th {
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+        }
+
+        .budget-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .budget-table td:last-child {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .total-row {
+            background: var(--light) !important;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        /* Team Section */
+        .team {
+            background: linear-gradient(135deg, #1B5E20 0%, #2D5016 100%);
+            color: white;
+        }
+
+        .team .section-title {
+            color: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .team-member h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member .role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Impact Section */
+        .impact {
+            background: var(--light);
+            text-align: center;
+        }
+
+        .impact-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(124, 179, 66, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .budget-table {
+                font-size: 0.9rem;
+            }
+            
+            .budget-table th,
+            .budget-table td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Elements */
+        .tab-container {
+            margin-top: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #eee;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            width: 0;
+            transition: width 2s ease;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Smart Greenhouse</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">Жоба туралы</a></li>
+                <li><a href="#stem">STEM</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#budget">Бюджет</a></li>
+                <li><a href="#team">Команда</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-award"></i> «Balkhash STEAM Serpini-2» Гранты
+            </div>
+            <h1>Smart Greenhouse</h1>
+            <p>№12 мектептің STEAM кабинетін заманауи агротехнологиялық зертханаға айналдыру жобасы. Гидропоника, 3D модельдеу және автоматтандыру арқылы экологиялық таза микрозелень өсіру.</p>
+            <div class="cta-buttons">
+                <a href="#about" class="btn btn-primary">
+                    <i class="fas fa-info-circle"></i> Толығырақ
+                </a>
+                <a href="#budget" class="btn btn-secondary">
+                    <i class="fas fa-calculator"></i> Бюджет
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="padding: 2rem;">
+        <div class="stats">
+            <div class="stat-item fade-in">
+                <span class="stat-number">900+</span>
+                <span class="stat-label">Оқушы</span>
+            </div>
+            <div class="stat-item fade-in">
+                <span class="stat-number">90%</span>
+                <span class="stat-label">Суды үнемдеу</span>
+            </div>
+            <div class="stat-item fade-in">
+                <span class="stat-number">5кг</span>
+                <span class="stat-label">Айлық өнім</span>
+            </div>
+            <div class="stat-item fade-in">
+                <span class="stat-number">1.5млн</span>
+                <span class="stat-label">Теңге бюджет</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Solution -->
+    <section id="about" class="problem-solution">
+        <h2 class="section-title">Мәселе және Шешім</h2>
+        
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('problem')">Мәселе</button>
+                <button class="tab-btn" onclick="showTab('solution')">Шешім</button>
+                <button class="tab-btn" onclick="showTab('goals')">Мақсаттар</button>
+            </div>
+
+            <div id="problem" class="tab-content active">
+                <div class="cards-grid">
+                    <div class="card fade-in">
+                        <div class="card-icon"><i class="fas fa-water"></i></div>
+                        <h3>Балқаш көлінің экологиясы</h3>
+                        <p>Көл ауданы 25%-ға қысқарды, су көлемі 9 км³-тен астамға азайды. 2040 жылға дейінгі болжам су тапшылығын сақталады.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="card-icon"><i class="fas fa-truck"></i></div>
+                        <h3>Өнім жеткізу</h3>
+                        <p>Қалаға көкөністер Оңтүстіктен 1500 км жеткізіледі. Жазғы мезгілде таза өнім жеткізу мәселесі бар.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>STEM мамандарының тапшылығы</h3>
+                        <p>8-10 сынып оқушыларының тек 10%-ы ғана IT, биология немесе инженерия мамандықтарын таңдайды.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="solution" class="tab-content">
+                <div class="cards-grid">
+                    <div class="card fade-in">
+                        <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                        <h3>Гидропоника</h3>
+                        <p>Суды 90%-ға дейін үнемдеуге мүмкіндік беретін инновациялық өсіру әдісі. Топырақсыз технология.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="card-icon"><i class="fas fa-robot"></i></div>
+                        <h3>Автоматтандыру</h3>
+                        <p>Arduino негізіндегі ақылды жүйе: автоматты суару, жарықтандыру және мониторинг.</p>
+                    </div>
+                    <div class="card fade-in">
+                        <div class="card-icon"><i class="fas fa-print"></i></div>
+                        <h3>3D Принтинг</h3>
+                        <p>Оқушылар өздері 3D принтерде гүл ыдыстарын және жүйе бөлшектерін басып шығарады.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="goals" class="tab-content">
+                <div class="card fade-in" style="max-width: 800px; margin: 0 auto;">
+                    <h3>Жобаның негізгі мақсаттары</h3>
+                    <ul style="margin-top: 1rem;">
+                        <li>Мектеп асханасын жыл бойы пестицидсіз микрозеленьмен қамтамасыз ету (айына 5-10 кг)</li>
+                        <li>Оқушыларды STEM мамандықтарына баулу (IT-биолог, агро-инженер)</li>
+                        <li>Су ресурстарын үнемдеу технологияларын көрсету</li>
+                        <li>Тәжірибені басқа 3 мектепке тарату (2026 жылға дейін)</li>
+                        <li>«Жасыл мектептер желісінің» бастамашысы болу</li>
+                    </ul>
+                    <div class="progress-bar" style="margin-top: 2rem;">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <p style="text-align: center; margin-top: 0.5rem; color: #666;">Жобаның дайындығы: 75%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEM Section -->
+    <section id="stem" class="stem-section">
+        <h2 class="section-title">STEAM Компоненті</h2>
+        <p style="text-align: center; max-width: 600px; margin: -2rem auto 3rem; color: #666;">
+            Жоба 5 бағытты біріктіреді: Ғылым, Технология, Инженерия, Өнер және Математика
+        </p>
+
+        <div class="stem-grid">
+            <div class="stem-card fade-in" onclick="showDetail('science')">
+                <i class="fas fa-flask"></i>
+                <h4>Science</h4>
+                <p>Фотосинтез, өсімдік физиологиясы, ерітінділер химиясы</p>
+            </div>
+            <div class="stem-card fade-in" onclick="showDetail('tech')">
+                <i class="fas fa-microchip"></i>
+                <h4>Technology</h4>
+                <p>Arduino, сенсорлар, автоматтандыру жүйелері</p>
+            </div>
+            <div class="stem-card fade-in" onclick="showDetail('engineering')">
+                <i class="fas fa-cogs"></i>
+                <h4>Engineering</h4>
+                <p>3D модельдеу, конструкцияларды жобалау</p>
+            </div>
+            <div class="stem-card fade-in" onclick="showDetail('arts')">
+                <i class="fas fa-palette"></i>
+                <h4>Arts</h4>
+                <p>Дизайн, экологиялық маркетинг, брендинг</p>
+            </div>
+            <div class="stem-card fade-in" onclick="showDetail('math')">
+                <i class="fas fa-calculator"></i>
+                <h4>Mathematics</h4>
+                <p>Ерітінді пропорциялары, өсу статистикасы</p>
+            </div>
+        </div>
+
+        <div id="stem-detail" style="margin-top: 2rem; padding: 2rem; background: var(--light); border-radius: 15px; display: none;">
+            <h4 id="stem-title" style="color: var(--primary); margin-bottom: 1rem;"></h4>
+            <p id="stem-desc"></p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Жоба Галереясы</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/d3dcd5b65b2dfa8bec5e14b01811cc6020ccac24.jpg" alt="Балқаш көлі">
+                <div class="gallery-overlay">
+                    <h4>Балқаш көлі</h4>
+                    <p>Жер шарының ең үлкен тұйық көлдерінің бірі</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.hydroponicsfactory.com/f0bd9c6784d9e025762d726229c36d32acdb27b2.jpg" alt="Гидропоника">
+                <div class="gallery-overlay">
+                    <h4>Гидропоника жүйесі</h4>
+                    <p>Автоматтандырылған микрозелень өсіру</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/1d3d1ac260b6549734cac94a1c7387799e4d1f97.jpg" alt="3D принтер">
+                <div class="gallery-overlay">
+                    <h4>3D принтинг</h4>
+                    <p>Гидропоникалық қондырғы бөлшектері</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/user-images.githubusercontent.com/9d0118dac297c9c7c1ee619c04974f4784114790.png" alt="Arduino">
+                <div class="gallery-overlay">
+                    <h4>Arduino Автоматтандыру</h4>
+                    <p>Схема және сенсорлар</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/mpseeds.eu/e4a28bb11d934489a25b0872f6414152101c5596.jpg" alt="Микрозелень">
+                <div class="gallery-overlay">
+                    <h4>Микрозелень</h4>
+                    <p>8-10 күнде дайын өнім</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/teachbesideme.com/7118084a83a5a8fee40ae8ea84434da41ce6d4aa.jpg" alt="STEM">
+                <div class="gallery-overlay">
+                    <h4>STEM жобалар</h4>
+                    <p>Оқушылардың практикалық жұмысы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget Section -->
+    <section id="budget" class="budget-section">
+        <h2 class="section-title">Жоба Бюджеті</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+            Жалпы сомма: <strong style="color: var(--primary); font-size: 1.2rem;">1 487 925 теңге</strong>
+        </p>
+
+        <div style="overflow-x: auto;">
+            <table class="budget-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Жабдық/Материал</th>
+                        <th>Саны</th>
+                        <th>Бірлік бағасы</th>
+                        <th>Сомма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Стеллаж металлдық</td>
+                        <td>3 дана</td>
+                        <td>70 948 тг</td>
+                        <td>212 844 тг</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Фитолампа LED</td>
+                        <td>39 дана</td>
+                        <td>3 223 тг</td>
+                        <td>125 697 тг</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Гидропоникалық қондырғы AquaPot</td>
+                        <td>4 дана</td>
+                        <td>16 140 тг</td>
+                        <td>64 558 тг</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>3D Принтер пластик (PLA+)</td>
+                        <td>10 кг</td>
+                        <td>9 999 тг</td>
+                        <td>99 990 тг</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Ардуино жиынтығы</td>
+                        <td>1 дана</td>
+                        <td>37 500 тг</td>
+                        <td>37 500 тг</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Кондиционер (5-9 kBTU)</td>
+                        <td>1 дана</td>
+                        <td>330 000 тг</td>
+                        <td>330 000 тг</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Ылғалдатқыш</td>
+                        <td>1 дана</td>
+                        <td>70 000 тг</td>
+                        <td>70 000 тг</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Ақылды розетка</td>
+                        <td>8 дана</td>
+                        <td>9 000 тг</td>
+                        <td>72 000 тг</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Торфяной субстрат</td>
+                        <td>250 л</td>
+                        <td>60 тг</td>
+                        <td>15 000 тг</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Тұқымдар (әр түрлі)</td>
+                        <td>8 кг</td>
+                        <td>~8 000 тг</td>
+                        <td>~64 000 тг</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="4" style="text-align: right;">Жалпы сомма:</td>
+                        <td>1 487 925 тг</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cards-grid" style="margin-top: 3rem;">
+            <div class="card fade-in">
+                <div class="card-icon"><i class="fas fa-coins"></i></div>
+                <h3>Өзін-өзі ақтау</h3>
+                <p>Өнімді сату арқылы айына ~9 250 тг таза пайда. Жыл соңына дейін жабдықтарды жаңартуға қаражат жиналады.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icon"><i class="fas fa-hand-holding-water"></i></div>
+                <h3>Су үнемдеу</h3>
+                <p>Дәстүрлі әдіспен салыстырғанда 90% су үнемделеді. Бұл Балқаш көлін сақтауға үлес.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <h2 class="section-title">Жоба Тобы</h2>
+        
+        <div class="team-grid">
+            <div class="team-member fade-in">
+                <div class="member-avatar">КС</div>
+                <h4>Көкіш Сәния Жұмабекқызы</h4>
+                <div class="role">Жоба жетекшісі</div>
+                <p>Биология пәні мұғалімі, Агроном-биотехнолог</p>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-avatar">СӘ</div>
+                <h4>Сайлау Ә.Ж.</h4>
+                <div class="role">Инженер-конструктор</div>
+                <p>Информатика мұғалімі</p>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-avatar">ДХ</div>
+                <h4>Дихан Х.Т.</h4>
+                <div class="role">Инженер-конструктор</div>
+                <p>Физика мұғалімі</p>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-avatar">ОД</div>
+                <h4>Омар Д.Ғ.</h4>
+                <div class="role">Деректер талдаушысы</div>
+                <p>Математика мұғалімі</p>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-avatar">ША</div>
+                <h4>Шаймерден А.Ж.</h4>
+                <div class="role">Дизайнер</div>
+                <p>Көркем еңбек мұғалімі</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 4rem;">
+            <h3 style="text-align: center; margin-bottom: 2rem; opacity: 0.9;">Оқушылар командасы</h3>
+            <div class="team-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="team-member fade-in" style="padding: 1.5rem;">
+                    <div class="member-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">ДТ</div>
+                    <h5>Толегенов Д.Д</h5>
+                    <div class="role" style="font-size: 0.9rem;">Агроном-биотехнолог</div>
+                </div>
+                <div class="team-member fade-in" style="padding: 1.5rem;">
+                    <div class="member-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">УА</div>
+                    <h5>Умутчакова А</h5>
+                    <div class="role" style="font-size: 0.9rem;">Эко-менеджер</div>
+                </div>
+                <div class="team-member fade-in" style="padding: 1.5rem;">
+                    <div class="member-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">АЕ</div>
+                    <h5>Аласарұлы Е</h5>
+                    <div class="role" style="font-size: 0.9rem;">Инженер</div>
+                </div>
+                <div class="team-member fade-in" style="padding: 1.5rem;">
+                    <div class="member-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">СА</div>
+                    <h5>Самхан А</h5>
+                    <div class="role" style="font-size: 0.9rem;">Биотехнолог</div>
+                </div>
+                <div class="team-member fade-in" style="padding: 1.5rem;">
+                    <div class="member-avatar" style="width: 60px; height: 60px; font-size: 1.5rem;">МФ</div>
+                    <h5>Мағауя Ф</h5>
+                    <div class="role" style="font-size: 0.9rem;">Деректер талдаушысы</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <h2 class="section-title">Күтілетін Нәтижелер</h2>
+        
+        <div class="impact-cards">
+            <div class="impact-card fade-in">
+                <i class="fas fa-utensils" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h4>Денсаулық</h4>
+                <p>270 оқушының 90%-ы ай сайын витаминдік қоспамен қамтамасыз етіледі</p>
+            </div>
+            
+            <div class="impact-card fade-in">
+                <i class="fas fa-brain" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h4>Білім</h4>
+                <p>STEM мамандықтарына қызығушылық 10%-дан 30%-ға дейін өседі</p>
+            </div>
+            
+            <div class="impact-card fade-in">
+                <i class="fas fa-globe-asia" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h4>Экология</h4>
+                <p>3 жылда 3 мектепке таралу, Балқаштың экологиясына нақты үлес</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Smart Greenhouse</h4>
+                <p>№12 ЖОББМ<br>Қарағанды облысы<br>Балқаш қаласы</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Байланыс</h4>
+                <p><i class="fas fa-envelope"></i> Saniyakokish@gmail.com</p>
+                <p><i class="fas fa-phone"></i> 8 707 121 4831</p>
+                <p><i class="fas fa-map-marker-alt"></i> Көкіш Сәния Жұмабекқызы</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Грант</h4>
+                <p>«Тұрақты әсері бар STEAM-жобалар»</p>
+                <p>«Balkhash STEAM Serpini-2»</p>
+                <p>Бюджет: 1 500 000 теңге</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Smart Greenhouse. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // STEM Detail functionality
+        const stemDetails = {
+            science: {
+                title: 'Science (Ғылым) - Биология мен Химия',
+                desc: 'Оқушылар фотосинтез процесін, өсімдіктердің физиологиясын зерттейді. pH метрмен ерітінді құрамын бақылау, микроэлементтердің өсімдік өсуіне әсерін зерттеу жүргізіледі.'
+            },
+            tech: {
+                title: 'Technology (Технология) - IoT және Автоматтандыру',
+                desc: 'Arduino платасында автоматты суару жүйесін бағдармалау, датчиктермен жұмыс (ылғалдылық, температура, жарық), деректерді Telegram бот арқылы жіберу.'
+            },
+            engineering: {
+                title: 'Engineering (Инженерия) - 3D Модельдеу',
+                desc: '3D принтерде гидропоникалық ыдыстарды, құбырларды қосу элементтерін және стеллаждарды басып шығару. Инженерлік есептеулер және конструкцияларды жобалау.'
+            },
+            arts: {
+                title: 'Arts (Өнер) - Дизайн және Маркетинг',
+                desc: 'Жылыжайдың эстетикалық дизайны, өнім қаптамасын әзірлеу, логотип жасау, экологиялық таза бренд қалыптастыру. QR-кодтар дайындау.'
+            },
+            math: {
+                title: 'Mathematics (Математика) - Аналитика',
+                desc: 'Ерітінді концентрациясын есептеу, өсімдік өсу графиктерін құру, су мен электр энергиясын үнемдеу статистикасын жүргізу.'
+            }
+        };
+
+        function showDetail(area) {
+            const detail = document.getElementById('stem-detail');
+            const title = document.getElementById('stem-title');
+            const desc = document.getElementById('stem-desc');
+            
+            title.textContent = stemDetails[area].title;
+            desc.textContent = stemDetails[area].desc;
+            detail.style.display = 'block';
+            
+            detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate progress bars
+                    if (entry.target.querySelector('.progress-fill')) {
+                        entry.target.querySelector('.progress-fill').style.width = '75%';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+            navLinks.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+        });
+    </script>
+</body>
+</html>
